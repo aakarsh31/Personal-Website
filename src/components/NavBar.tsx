@@ -104,7 +104,7 @@ const NavBar = () => {
             <div className="flex gap-4 mt-4">
               <a href="/Aakarsh_Resume.pdf" download onClick={() => setMobileOpen(false)}
                 className="btn-nms btn-nms-amber font-display text-xs">
-                resume.pdf
+                RESUME
               </a>
               <a href="mailto:aakarsh3110@gmail.com" onClick={() => setMobileOpen(false)}
                 className="btn-nms btn-nms-magenta font-display text-xs">
