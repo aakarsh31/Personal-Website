@@ -122,23 +122,18 @@ const Index = () => {
             </div>
 
             <p className="max-w-xl mt-6 text-sm md:text-base leading-relaxed" style={{ color: "rgba(224,210,255,0.6)" }}>
-              Specializing in LLM fine-tuning, agentic AI, and RAG systems.{" "}
-              <span className="gradient-text font-semibold">6x accuracy gains</span> via QLoRA ·{" "}
-              <span className="gradient-text font-semibold">58% F1 boost</span> on production systems ·{" "}
+              I specialize in getting LLMs to work outside of notebooks — from QLoRA fine-tuning to multi-agent pipelines to production RAG systems.{" "}
+              <span className="gradient-text font-semibold">6x accuracy gains</span> via QLoRA·{" "}
+              <span className="gradient-text font-semibold">4x improvement in F1 boost</span> on production systems·{" "}
               <span className="gradient-text font-semibold">+30% recall improvement</span> on RAG pipelines.
             </p>
 
-            {/* Stat chips */}
-            <div className="flex flex-wrap gap-2 mt-6">
-              <span className="stat-chip stat-chip-teal"><b>6×</b> accuracy</span>
-              <span className="stat-chip stat-chip-magenta"><b>58%</b> F1 boost</span>
-              <span className="stat-chip stat-chip-amber"><b>+30%</b> recall</span>
-            </div>
+      
 
             {/* Buttons */}
             <div className="flex flex-wrap items-center gap-3 mt-7">
               <a href="mailto:aakarsh3110@gmail.com" className="btn-nms btn-nms-teal">get_in_touch()</a>
-              <a href="/Aakarsh_Resume.pdf" download className="btn-nms btn-nms-magenta">download_resume()</a>
+              <a href="/Aakarsh_Resume.pdf" download className="btn-nms btn-nms-magenta">RESUME</a>
               <a href="https://github.com/aakarsh31" target="_blank" rel="noopener noreferrer"
                 className="btn-nms btn-nms-amber flex items-center gap-1.5">
                 <GitHubIcon /> GitHub
