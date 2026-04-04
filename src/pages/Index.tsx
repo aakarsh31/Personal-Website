@@ -106,7 +106,7 @@ const Index = () => {
             <p className="font-display text-[10px] tracking-widest uppercase mb-5 flex items-center gap-3"
               style={{ color: "#56ffd6" }}>
               <span className="inline-block w-5 h-px bg-current" />
-              SIGNAL ACQUIRED · AVAILABLE MAY 2026 · FULL-TIME
+              Jersey City, NJ · AVAILABLE MAY 2026 · FULL-TIME
             </p>
 
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-4"
