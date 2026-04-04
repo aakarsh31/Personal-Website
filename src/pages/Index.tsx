@@ -400,8 +400,8 @@ const Index = () => {
             Currently completing my M.S. at Stevens and actively looking for full-time AI/ML opportunities starting May 2026. Let's connect.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="mailto:aakarsh3110@gmail.com" className="btn-nms btn-nms-teal">send_message()</a>
-            <a href="/Aakarsh_Resume.pdf" download className="btn-nms btn-nms-magenta">download_resume()</a>
+            <a href="mailto:aakarsh3110@gmail.com" className="btn-nms btn-nms-teal">CONTACT</a>
+            <a href="/Aakarsh_Resume.pdf" download className="btn-nms btn-nms-magenta">RESUME</a>
           </div>
           <div className="flex justify-center items-center gap-6 mt-8">
             <a href="https://github.com/aakarsh31" target="_blank" rel="noopener noreferrer"
