@@ -13,8 +13,8 @@ export default {
       },
     },
     fontFamily: {
-      display: ['JetBrains Mono', 'monospace'],
-      body: ['Inter', 'sans-serif'],
+      display: ['Share Tech Mono', 'monospace'],
+      body: ['Exo 2', 'sans-serif'],
     },
     extend: {
       colors: {

@@ -23,11 +23,11 @@ const renderPixels = (grid: number[][], palette: Record<number, string>) => {
   );
 };
 
-/* ── Heart with medical crosses — 13x11, slow 3D spin ── */
+/* ── Brain / Clinical — teal + magenta ── */
 export const PixelBrain = () => {
   const palette: Record<number, string> = {
-    1: "hsl(330 100% 60%)", 2: "hsl(185 100% 55%)",
-    5: "hsl(330 100% 75%)", 6: "hsl(185 100% 75%)",
+    1: "#56ffd6", 2: "#ff6ef7",
+    5: "#a0ffec", 6: "#ffaef9",
   };
   const grid = [
     [0,0,5,1,5,0,0,0,5,1,5,0,0],
@@ -51,20 +51,15 @@ export const PixelBrain = () => {
   );
 };
 
-/* ── RAG: Book stack with magnifying glass + beam — 13x13 square, float bob ── */
+/* ── RAG Chatbot — magenta + teal ── */
 export const PixelRAG = () => {
   const palette: Record<number, string> = {
-    1: "hsl(330 100% 60%)",  // pink book
-    2: "hsl(185 100% 55%)",  // cyan book / magnifier
-    3: "hsl(280 40% 50%)",   // purple book
-    4: "hsl(280 30% 30%)",   // dark spine
-    5: "hsl(330 100% 75%)",  // light pink page
-    6: "hsl(185 100% 75%)",  // light cyan page
-    7: "hsl(280 20% 80%)",   // light purple page
-    8: "hsl(60 100% 55%)",   // yellow search beam
-    9: "hsl(120 55% 50%)",   // green chat check
+    1: "#ff6ef7", 2: "#56ffd6",
+    3: "#b478ff", 4: "#3d1a6e",
+    5: "#ffaef9", 6: "#a0ffec",
+    7: "#d4b0ff", 8: "#ffbe3c",
+    9: "#a0ffb8",
   };
-  // 13x13 grid: stacked books left, magnifier top-right, beam diagonal, chat bottom-right
   const grid = [
     [0,0,0,0,0,0,0,0,0,2,2,2,0],
     [0,0,0,0,0,0,0,0,2,6,6,2,0],
@@ -87,7 +82,7 @@ export const PixelRAG = () => {
   );
 };
 
-/* ── LangGraph: Skill tree — 13x13 square, node ping via canvas ── */
+/* ── Agents — amber + teal + violet ── */
 export const PixelAgents = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animRef = useRef(0);
@@ -99,32 +94,25 @@ export const PixelAgents = () => {
     const S = PIXEL;
     const GRID = 13;
     const SIZE = GRID * S;
-    // 2x DPR for crispness
     canvas.width = SIZE * 2; canvas.height = SIZE * 2;
     ctx.setTransform(2, 0, 0, 2, 0, 0);
 
-    // Node definitions on a 13x13 grid
     const nodesDef = [
-      { x: 5, y: 0, w: 3, h: 2, c: "hsl(280,40%,50%)", ic: "hsl(45,100%,55%)", ix: 6, iy: 0 },  // root (gold)
-      { x: 1, y: 4, w: 3, h: 2, c: "hsl(330,100%,60%)", ic: "hsl(330,100%,75%)", ix: 2, iy: 4 },  // left-1
-      { x: 9, y: 4, w: 3, h: 2, c: "hsl(185,100%,55%)", ic: "hsl(185,100%,75%)", ix: 10, iy: 4 }, // right-1
-      { x: 1, y: 7, w: 3, h: 2, c: "hsl(330,100%,60%)", ic: "hsl(330,100%,75%)", ix: 2, iy: 7 },  // left-2
-      { x: 5, y: 7, w: 3, h: 2, c: "hsl(280,40%,50%)", ic: "white", ix: 6, iy: 7 },               // center
-      { x: 9, y: 7, w: 3, h: 2, c: "hsl(185,100%,55%)", ic: "hsl(185,100%,75%)", ix: 10, iy: 7 }, // right-2
-      { x: 3, y: 11, w: 3, h: 2, c: "hsl(330,100%,60%)", ic: "hsl(330,100%,75%)", ix: 4, iy: 11 },// bottom-left
-      { x: 7, y: 11, w: 3, h: 2, c: "hsl(185,100%,55%)", ic: "hsl(185,100%,75%)", ix: 8, iy: 11 },// bottom-right
+      { x: 5, y: 0,  w: 3, h: 2, c: "#b478ff", ic: "#ffbe3c", ix: 6, iy: 0 },
+      { x: 1, y: 4,  w: 3, h: 2, c: "#56ffd6", ic: "#a0ffec", ix: 2, iy: 4 },
+      { x: 9, y: 4,  w: 3, h: 2, c: "#ff6ef7", ic: "#ffaef9", ix: 10, iy: 4 },
+      { x: 1, y: 7,  w: 3, h: 2, c: "#56ffd6", ic: "#a0ffec", ix: 2, iy: 7 },
+      { x: 5, y: 7,  w: 3, h: 2, c: "#b478ff", ic: "#f0e8ff", ix: 6, iy: 7 },
+      { x: 9, y: 7,  w: 3, h: 2, c: "#ff6ef7", ic: "#ffaef9", ix: 10, iy: 7 },
+      { x: 3, y: 11, w: 3, h: 2, c: "#ffbe3c", ic: "#fff8d6", ix: 4, iy: 11 },
+      { x: 7, y: 11, w: 3, h: 2, c: "#ffbe3c", ic: "#fff8d6", ix: 8, iy: 11 },
     ];
     const edgesDef = [
-      { x: 6, y: 2, w: 1, h: 1 },  // root down
-      { x: 4, y: 3, w: 5, h: 1 },  // horizontal bar
-      { x: 3, y: 3, w: 1, h: 1 },  // left branch
-      { x: 9, y: 3, w: 1, h: 1 },  // right branch
-      { x: 2, y: 6, w: 1, h: 1 },  // left vertical
-      { x: 10, y: 6, w: 1, h: 1 }, // right vertical
-      { x: 4, y: 9, w: 1, h: 1 },  // bottom-left conn
-      { x: 6, y: 9, w: 1, h: 1 },  // center down
-      { x: 8, y: 9, w: 1, h: 1 },  // bottom-right conn
-      { x: 4, y: 10, w: 5, h: 1 }, // bottom horizontal
+      { x: 6, y: 2, w: 1, h: 1 }, { x: 4, y: 3, w: 5, h: 1 },
+      { x: 3, y: 3, w: 1, h: 1 }, { x: 9, y: 3, w: 1, h: 1 },
+      { x: 2, y: 6, w: 1, h: 1 }, { x: 10, y: 6, w: 1, h: 1 },
+      { x: 4, y: 9, w: 1, h: 1 }, { x: 6, y: 9, w: 1, h: 1 },
+      { x: 8, y: 9, w: 1, h: 1 }, { x: 4, y: 10, w: 5, h: 1 },
     ];
 
     let pingNode = -1, pingAge = 0;
@@ -136,20 +124,17 @@ export const PixelAgents = () => {
 
       ctx.clearRect(0, 0, SIZE, SIZE);
 
-      // Edges
       edgesDef.forEach(e => {
-        ctx.fillStyle = "hsl(280,30%,30%)";
+        ctx.fillStyle = "#3d1a6e";
         ctx.fillRect(e.x * S, e.y * S, e.w * S, e.h * S);
       });
 
-      // Nodes
       nodesDef.forEach((n, i) => {
         ctx.fillStyle = n.c;
         ctx.fillRect(n.x * S, n.y * S, n.w * S, n.h * S);
         ctx.fillStyle = n.ic;
         ctx.fillRect(n.ix * S, n.iy * S, S, S);
 
-        // Ping ring
         if (i === pingNode && pingAge < pingMax) {
           const cx = (n.x + n.w / 2) * S;
           const cy = (n.y + n.h / 2) * S;
@@ -159,7 +144,7 @@ export const PixelAgents = () => {
             const alpha = (1 - progress) * 0.4 / r;
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-            ctx.strokeStyle = `hsla(185,100%,60%,${alpha})`;
+            ctx.strokeStyle = `rgba(86,255,214,${alpha})`;
             ctx.lineWidth = 1.5;
             ctx.stroke();
           }

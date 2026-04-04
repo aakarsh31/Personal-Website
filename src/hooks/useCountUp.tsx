@@ -56,9 +56,11 @@ export function useCountUp(
 export function AnimatedMetric({
   value,
   className,
+  style,
 }: {
   value: string;
   className?: string;
+  style?: React.CSSProperties;
 }) {
   // Extract prefix (+), number, and suffix (x, %)
   const match = value.match(/^([+\-]?)(\d+)(.*)/);
@@ -71,7 +73,7 @@ export function AnimatedMetric({
   const [ref, animated] = useCountUp(num);
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={className} style={style}>
       {prefix}{animated}{suffix}
     </span>
   );
