@@ -53,7 +53,7 @@ const NavBar = () => {
               className="hidden sm:inline-block btn-nms btn-nms-amber text-[10px] px-4 py-1.5"
               style={{ clipPath: "polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%)" }}
             >
-              resume.pdf
+              RESUME
             </a>
             <a
               href="mailto:aakarsh3110@gmail.com"
